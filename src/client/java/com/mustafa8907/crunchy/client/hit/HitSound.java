@@ -34,7 +34,7 @@ public class HitSound {
             // 0 -> pozitif gecis = yeni hasar.
             if (prevHurtTime == 0 && player.hurtTime > 0) {
                 client.getSoundManager().play(
-                        SimpleSoundInstance.forUI(SoundEvents.EXPERIENCE_ORB_PICKUP.value(), 1.7f)
+                        SimpleSoundInstance.forUI(SoundEvents.EXPERIENCE_ORB_PICKUP, 1.7f)
                 );
             }
             prevHurtTime = player.hurtTime;
