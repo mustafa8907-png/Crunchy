@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvents;
 
 /**
@@ -34,7 +35,7 @@ public class HitSound {
             // 0 -> pozitif gecis = yeni hasar.
             if (prevHurtTime == 0 && player.hurtTime > 0) {
                 client.getSoundManager().play(
-                        SimpleSoundInstance.forUI(SoundEvents.EXPERIENCE_ORB_PICKUP, 1.7f)
+                        SimpleSoundInstance.forUI(Holder.direct(SoundEvents.EXPERIENCE_ORB_PICKUP), 1.7f, 1.0f)
                 );
             }
             prevHurtTime = player.hurtTime;
