@@ -4,6 +4,11 @@ plugins {
 }
 
 repositories {
+	// Google mirror once: mavenCentral 429 veriyor; artifact genelde buradan bulunur
+	maven {
+		name = "GoogleCentralMirror"
+		url = "https://maven-central.storage-download.googleapis.com/maven2/"
+	}
 	// ModMenu (TerraformersMC): grup tek repo ile sinirli, yoksa Maven Central
 	// bu grup icin 429 dondugunde build cokuyor
 	exclusiveContent {
