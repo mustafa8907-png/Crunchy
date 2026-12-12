@@ -4,10 +4,18 @@ plugins {
 }
 
 repositories {
-	// ModMenu (TerraformersMC) icin
-	maven {
-		name = "TerraformersMC"
-		url = "https://maven.terraformersmc.com/releases/"
+	// ModMenu (TerraformersMC): grup tek repo ile sinirli, yoksa Maven Central
+	// bu grup icin 429 dondugunde build cokuyor
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = "TerraformersMC"
+				url = "https://maven.terraformersmc.com/releases/"
+			}
+		}
+		filter {
+			includeGroup "com.terraformersmc"
+		}
 	}
 }
 
