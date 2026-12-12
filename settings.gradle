@@ -15,23 +15,5 @@ pluginManagement {
 	}
 }
 
-// Proje bagimliliklari icin de ayni oncelik: once Google mirror,
-// sonra Terraformers (ModMenu), en son mavenCentral (429'dan kacmak icin).
-// PREFER_SETTINGS ile Loom'un kendi repo listesi bunlara devredilir.
-dependencyResolutionManagement {
-	repositoriesMode = RepositoriesMode.PREFER_SETTINGS
-	repositories {
-		maven {
-			name = 'GoogleCentralMirror'
-			url = 'https://maven-central.storage-download.googleapis.com/maven2/'
-		}
-		maven {
-			name = 'TerraformersMC'
-			url = 'https://maven.terraformersmc.com/releases/'
-		}
-		mavenCentral()
-	}
-}
-
 // Should match your modid
 rootProject.name = 'crunchy'

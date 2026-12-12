@@ -3,6 +3,27 @@ plugins {
 	id 'maven-publish'
 }
 
+repositories {
+	// Google mirror once: mavenCentral 429 veriyor. Loom kendi mavenCentral'ini
+	// de ekler ama artifact genelde buradan bulunur, Central'a neredeyse hic gidilmez.
+	maven {
+		name = "GoogleCentralMirror"
+		url = "https://maven-central.storage-download.googleapis.com/maven2/"
+	}
+	// ModMenu: grup tek repo ile sinirli, Central bu grup icin sorgulanmasin
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = "TerraformersMC"
+				url = "https://maven.terraformersmc.com/releases/"
+			}
+		}
+		filter {
+			includeGroup "com.terraformersmc"
+		}
+	}
+}
+
 
 loom {
 	splitEnvironmentSourceSets()
