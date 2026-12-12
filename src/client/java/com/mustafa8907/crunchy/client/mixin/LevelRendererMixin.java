@@ -39,7 +39,8 @@ public abstract class LevelRendererMixin {
             return;
         }
 
-        RandomSource random = level.random;
+        // level.random protected oldugu icin kendi rastgele kaynakmiz
+        RandomSource random = RandomSource.create();
         int count = CrunchyConfig.breakParticleCount;
 
         // Blokun merkezinden hafif daginik bir kume: 64 toz yerine 8 yonlu parca
