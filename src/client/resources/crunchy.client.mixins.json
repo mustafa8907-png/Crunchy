@@ -3,7 +3,8 @@
 	"package": "com.mustafa8907.crunchy.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
-		"CrunchyClientMixin"
+		"CrunchyClientMixin",
+		"LevelRendererMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
