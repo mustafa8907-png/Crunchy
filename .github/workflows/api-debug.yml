@@ -1,0 +1,32 @@
+name: API Debug (temporary)
+
+on: [push]
+
+jobs:
+  dump:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: setup gradle
+        uses: gradle/actions/setup-gradle@v4
+      - name: build (populate loom cache)
+        run: |
+          chmod +x ./gradlew
+          ./gradlew build || true
+      - name: dump mapped MC API signatures
+        run: |
+          JAVAP=$(find $JAVA_HOME_25_X64/bin -name javap | head -1)
+          JAR=$(find ~/.gradle/caches/fabric-loom -name "minecraft-*.jar" ! -name "*sources*" ! -name "*intermediary*" ! -name "*nether*" 2>/dev/null | head -3)
+          echo "JARS: $JAR"
+          for j in $JAR; do
+            echo "=== $j ==="
+            "$JAVAP" -classpath "$j" -p net.minecraft.client.resources.sounds.SimpleSoundInstance 2>&1 | grep -E "forUI|SimpleSoundInstance\(" | head -10
+            "$JAVAP" -classpath "$j" -p net.minecraft.sounds.SoundEvents 2>&1 | grep -E "EXPERIENCE_ORB_PICKUP|UI_BUTTON" | head -4
+            "$JAVAP" -classpath "$j" -p net.minecraft.client.gui.Hud 2>&1 | grep -iE "hurt|flash|overlay|extractRenderState" | head -12
+            "$JAVAP" -classpath "$j" -p net.minecraft.client.gui.GuiGraphicsExtractor 2>&1 | head -30
+          done
