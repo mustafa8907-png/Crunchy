@@ -20,6 +20,9 @@
 		],
 		"client": [
 			"com.mustafa8907.crunchy.client.CrunchyClient"
+		],
+		"modmenu": [
+			"com.mustafa8907.crunchy.client.integration.CrunchyModMenu"
 		]
 	},
 	"mixins": [
@@ -34,5 +37,8 @@
 		"minecraft": "~26.4",
 		"java": ">=25",
 		"fabric-api": "*"
+	},
+	"suggests": {
+		"modmenu": "*"
 	}
 }
