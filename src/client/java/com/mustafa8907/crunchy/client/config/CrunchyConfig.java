@@ -23,8 +23,8 @@ public class CrunchyConfig {
      */
     public static int breakParticleCount = 8;
 
-    /** Hasar alininca ekran kenarlarinda yumusak kirmizi cerceve. */
-    public static boolean hitVignette = true;
+    /** Hasar alininca kisa hit sesi (Lunar tarzi). */
+    public static boolean hitSound = true;
 
     /** Oyuncu gorus alanimiza girdiginde bulut pufu. */
     public static boolean spawnPoof = true;
@@ -43,7 +43,7 @@ public class CrunchyConfig {
             if (loaded != null) {
                 enabled = loaded.enabled;
                 breakParticleCount = Math.max(0, Math.min(64, loaded.breakParticleCount));
-                hitVignette = loaded.hitVignette;
+                hitSound = loaded.hitSound;
                 spawnPoof = loaded.spawnPoof;
             }
         } catch (Exception e) {
@@ -67,7 +67,7 @@ public class CrunchyConfig {
     private static class Loaded {
         public boolean enabled = true;
         public int breakParticleCount = 8;
-        public boolean hitVignette = true;
+        public boolean hitSound = true;
         public boolean spawnPoof = true;
     }
 }
