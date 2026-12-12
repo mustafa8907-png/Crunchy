@@ -97,7 +97,8 @@ public class CrunchyConfigScreen extends Screen {
     @Override
     public void onClose() {
         if (this.minecraft != null) {
-            this.minecraft.setScreen(parent);
+            // 26.4: setScreen yerine setScreenAndShow
+            this.minecraft.setScreenAndShow(parent);
         }
     }
 }
