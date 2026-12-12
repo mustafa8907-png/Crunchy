@@ -4,6 +4,13 @@ pluginManagement {
 			name = 'Fabric'
 			url = 'https://maven.fabricmc.net/'
 		}
+		// Google'in resmi Maven Central mirror'i:
+		// mavenCentral'a dogrudan baglanmak 429 (rate limit) veriyor.
+		// Bu mirror once denenir, Central yedek olarak kalir.
+		maven {
+			name = 'GoogleCentralMirror'
+			url = 'https://maven-central.storage-download.googleapis.com/maven2/'
+		}
 		mavenCentral()
 		gradlePluginPortal()
 	}
