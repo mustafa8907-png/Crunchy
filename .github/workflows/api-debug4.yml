@@ -1,0 +1,51 @@
+name: API Debug 4 (temporary)
+
+on: [push]
+
+jobs:
+  dump:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: setup gradle
+        uses: gradle/actions/setup-gradle@v4
+      - name: build (populate loom cache)
+        run: |
+          chmod +x ./gradlew
+          ./gradlew build || true
+      - name: dump config screen APIs (full)
+        run: |
+          JAVAP=$(find $JAVA_HOME_25_X64/bin -name javap | head -1)
+          JAR=$(find ~/.gradle/caches/fabric-loom -name "minecraft-client*.jar" ! -name "*sources*" ! -name "*intermediary*" 2>/dev/null | tail -1)
+          MMJAR=$(find ~/.gradle/caches -path "*terraformersmc*" -name "modmenu-*.jar" ! -name "*sources*" 2>/dev/null | head -1)
+          echo "MC JAR: $JAR"
+          echo "MODMENU JAR: $MMJAR"
+          echo "=== Screen lifecycle ==="
+          "$JAVAP" -classpath "$JAR" -p net.minecraft.client.gui.screens.Screen 2>&1 | grep -E "init|rebuild|onClose|setScreen|removed|tick|resize" 
+          echo "=== Button Builder ==="
+          "$JAVAP" -classpath "$JAR" -p 'net.minecraft.client.gui.components.Button$Builder' 2>&1
+          echo "=== CycleButton Builder ==="
+          "$JAVAP" -classpath "$JAR" -p 'net.minecraft.client.gui.components.CycleButton$Builder' 2>&1
+          echo "=== HeaderFooterLayout ==="
+          "$JAVAP" -classpath "$JAR" -p net.minecraft.client.gui.layouts.HeaderFooterLayout 2>&1 | grep public | head -15
+          echo "=== LinearLayout ==="
+          "$JAVAP" -classpath "$JAR" -p net.minecraft.client.gui.layouts.LinearLayout 2>&1 | grep -E "public" | head -15
+          echo "=== GridLayout ==="
+          "$JAVAP" -classpath "$JAR" -p net.minecraft.client.gui.layouts.GridLayout 2>&1 | grep -E "public" | head -15
+          echo "=== LayoutSettings ==="
+          "$JAVAP" -classpath "$JAR" -p net.minecraft.client.gui.layouts.LayoutSettings 2>&1 | grep -E "public" | head -20
+          echo "=== EditBox ctor ==="
+          "$JAVAP" -classpath "$JAR" -p net.minecraft.client.gui.components.EditBox 2>&1 | grep -E "public" | head -12
+          echo "=== Screen init callers: OptionsScreen sample ==="
+          "$JAVAP" -classpath "$JAR" -p net.minecraft.client.gui.screens.OptionsScreen 2>&1 | grep -E "protected void init|init\(" | head -5
+          if [ -n "$MMJAR" ]; then
+            echo "=== ModMenuApi ==="
+            "$JAVAP" -classpath "$MMJAR" -p com.terraformersmc.modmenu.api.ModMenuApi 2>&1
+            echo "=== ConfigScreenFactory ==="
+            "$JAVAP" -classpath "$MMJAR" -p com.terraformersmc.modmenu.api.ConfigScreenFactory 2>&1
+          fi
