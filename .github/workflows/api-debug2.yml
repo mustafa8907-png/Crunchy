@@ -1,0 +1,30 @@
+name: API Debug 2 (temporary)
+
+on: [push]
+
+jobs:
+  dump:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: setup gradle
+        uses: gradle/actions/setup-gradle@v4
+      - name: build (populate loom cache)
+        run: |
+          chmod +x ./gradlew
+          ./gradlew build || true
+      - name: dump LevelRenderer explode signature
+        run: |
+          JAVAP=$(find $JAVA_HOME_25_X64/bin -name javap | head -1)
+          JAR=$(find ~/.gradle/caches/fabric-loom -name "minecraft-*.jar" ! -name "*sources*" ! -name "*intermediary*" ! -name "*nether*" 2>/dev/null | head -3)
+          echo "JARS: $JAR"
+          for j in $JAR; do
+            echo "=== $j ==="
+            "$JAVAP" -classpath "$j" -p net.minecraft.client.renderer.LevelRenderer 2>&1 | grep -iE "explode|DestroyBlockEffect" | head -10
+            "$JAVAP" -classpath "$j" -p net.minecraft.core.particles.ParticleTypes 2>&1 | grep -E "EXPLOSION" | head -6
+          done

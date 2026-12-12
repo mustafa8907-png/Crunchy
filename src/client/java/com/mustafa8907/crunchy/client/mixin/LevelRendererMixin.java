@@ -6,9 +6,11 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -57,6 +59,39 @@ public abstract class LevelRendererMixin {
                     option,
                     cx + ox * 0.8, cy + oy - 0.2, cz + oz * 0.8,
                     ox * 0.6, oy * 1.2 + 0.05, oz * 0.6
+            );
+        }
+    }
+
+    /**
+     * Patlama efekti: vanilla addExplodeEffect tek bir EXPLOSION_EMITTER
+     * uretir (o da onlarca alt partikul acar). Biz devralip ayni noktaya
+     * daha az sayida kucuk EXPLOSION partikulu saciyoruz.
+     */
+    @Inject(method = "addExplodeEffect", at = @At("HEAD"), cancellable = true)
+    private void crunchy$smartExplosion(Vec3 pos, ParticleOptions options, CallbackInfo ci) {
+        if (!CrunchyConfig.enabled || CrunchyConfig.explosionParticleCount <= 0) {
+            return; // vanilla davranis
+        }
+
+        ci.cancel();
+
+        ClientLevel level = Minecraft.getInstance().level;
+        if (level == null) {
+            return;
+        }
+
+        RandomSource random = RandomSource.create();
+        int count = CrunchyConfig.explosionParticleCount;
+
+        for (int i = 0; i < count; i++) {
+            double ox = random.nextDouble() - 0.5;
+            double oy = random.nextDouble() * 0.6;
+            double oz = random.nextDouble() - 0.5;
+            level.addParticle(
+                    ParticleTypes.EXPLOSION,
+                    pos.x + ox * 1.2, pos.y + oy, pos.z + oz * 1.2,
+                    ox * 0.4, oy * 0.6 + 0.02, oz * 0.4
             );
         }
     }

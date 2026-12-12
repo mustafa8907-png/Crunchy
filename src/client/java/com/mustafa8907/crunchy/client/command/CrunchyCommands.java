@@ -51,6 +51,14 @@ public class CrunchyCommands {
                 return 1;
             }));
 
+            root.then(ClientCommands.literal("boom").executes(ctx -> {
+                // 0 = vanilla; kapaliysa onceki degere don
+                CrunchyConfig.explosionParticleCount = CrunchyConfig.explosionParticleCount > 0 ? 0 : 12;
+                CrunchyConfig.save();
+                ctx.getSource().sendFeedback(Component.literal("[Crunchy] Explosion particles: " + (CrunchyConfig.explosionParticleCount > 0 ? CrunchyConfig.explosionParticleCount : "vanilla")));
+                return 1;
+            }));
+
             dispatcher.register(root);
         });
     }

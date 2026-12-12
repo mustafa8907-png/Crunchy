@@ -29,6 +29,14 @@ public class CrunchyConfig {
     /** Oyuncu gorus alanimiza girdiginde bulut pufu. */
     public static boolean spawnPoof = true;
 
+    /**
+     * Patlama efekti: vanilla EXPLOSION_EMITTER tek seferde onlarca partikul
+     * ve ekran sarsintisi uretir. Biz buradaki sayida kucuk EXPLOSION
+     * partikulu sacarak ayni anlami daha temiz gorselle veririz.
+     * 0 = vanilla davranis (mod devre disi).
+     */
+    public static int explosionParticleCount = 12;
+
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("crunchy.json");
 
@@ -45,6 +53,7 @@ public class CrunchyConfig {
                 breakParticleCount = Math.max(0, Math.min(64, loaded.breakParticleCount));
                 hitSound = loaded.hitSound;
                 spawnPoof = loaded.spawnPoof;
+                explosionParticleCount = Math.max(0, Math.min(32, loaded.explosionParticleCount));
             }
         } catch (Exception e) {
             // Bozuk config dosyasi modu kilitlemesin: varsayilanlarla devam
@@ -56,6 +65,9 @@ public class CrunchyConfig {
         Loaded loaded = new Loaded();
         loaded.enabled = enabled;
         loaded.breakParticleCount = breakParticleCount;
+        loaded.hitSound = hitSound;
+        loaded.spawnPoof = spawnPoof;
+        loaded.explosionParticleCount = explosionParticleCount;
         try {
             Files.writeString(FILE, GSON.toJson(loaded));
         } catch (IOException e) {
@@ -69,5 +81,6 @@ public class CrunchyConfig {
         public int breakParticleCount = 8;
         public boolean hitSound = true;
         public boolean spawnPoof = true;
+        public int explosionParticleCount = 12;
     }
 }
