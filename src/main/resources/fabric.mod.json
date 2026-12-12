@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "crunchy",
+	"version": "${version}",
+	"name": "Crunchy",
+	"description": "Visual polish for Minecraft: better block particles, hit feedback and smooth animations. Same FPS, better looks.",
+	"authors": [
+		"mustafa8907"
+	],
+	"contact": {
+		"homepage": "https://mustafa8907.com.tr",
+		"sources": "https://github.com/mustafa8907-png/Crunchy"
+	},
+	"license": "MIT",
+	"icon": "assets/crunchy/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"main": [
+			"com.mustafa8907.crunchy.Crunchy"
+		],
+		"client": [
+			"com.mustafa8907.crunchy.client.CrunchyClient"
+		]
+	},
+	"mixins": [
+		"crunchy.mixins.json",
+		{
+			"config": "crunchy.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

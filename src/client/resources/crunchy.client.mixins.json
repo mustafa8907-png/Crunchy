@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "com.mustafa8907.crunchy.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"CrunchyClientMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}
