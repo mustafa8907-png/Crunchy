@@ -31,7 +31,7 @@ dependencies {
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
 	// ModMenu: sadece derleme icin; calisma aninda yoksa mod sorunsuz yasar
-	modCompileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+	modClientCompileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
 }
 
 processResources {
