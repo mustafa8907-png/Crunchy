@@ -23,6 +23,12 @@ public class CrunchyConfig {
      */
     public static int breakParticleCount = 8;
 
+    /** Hasar alininca ekran kenarlarinda yumusak kirmizi cerceve. */
+    public static boolean hitVignette = true;
+
+    /** Oyuncu gorus alanimiza girdiginde bulut pufu. */
+    public static boolean spawnPoof = true;
+
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("crunchy.json");
 
@@ -37,6 +43,8 @@ public class CrunchyConfig {
             if (loaded != null) {
                 enabled = loaded.enabled;
                 breakParticleCount = Math.max(0, Math.min(64, loaded.breakParticleCount));
+                hitVignette = loaded.hitVignette;
+                spawnPoof = loaded.spawnPoof;
             }
         } catch (Exception e) {
             // Bozuk config dosyasi modu kilitlemesin: varsayilanlarla devam
@@ -59,5 +67,7 @@ public class CrunchyConfig {
     private static class Loaded {
         public boolean enabled = true;
         public int breakParticleCount = 8;
+        public boolean hitVignette = true;
+        public boolean spawnPoof = true;
     }
 }
