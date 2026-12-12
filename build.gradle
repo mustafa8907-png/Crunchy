@@ -31,7 +31,8 @@ dependencies {
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
 	// ModMenu: sadece derleme icin; calisma aninda yoksa mod sorunsuz yasar
-	modClientCompileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+	// Loom 1.19+: mod* configurationlari kalkti, mojmap ile duz compileOnly yeterli
+	compileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
 }
 
 processResources {
